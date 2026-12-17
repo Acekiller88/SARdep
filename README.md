@@ -13,15 +13,15 @@ Interactive Bahasa Melayu learning platform for Teknologi Elektronik Tingkatan 4
 
 ## Deploy to Netlify
 
-This repository is a static HTML application with one Netlify Function for secure Gemini API access.
+This repository is a static HTML application with one Netlify Function for secure Gemini API access. The build creates a dedicated `dist/` publish directory so server-side function source stays outside the public site.
 
 1. Import this GitHub repository into Netlify.
 2. Use the repository root as the base directory.
 3. Netlify reads `netlify.toml` automatically:
    - Build command: `node scripts/generate-config.mjs`
-   - Publish directory: `.`
+   - Publish directory: `dist`
    - Functions directory: `netlify/functions`
-4. Add the environment variables below in **Site configuration → Environment variables**.
+4. Add the environment variables below in **Site configuration → Environment variables**. Ensure Gemini variables include the **Functions** scope and Firebase variables include the **Builds** scope (the default all-scopes setting covers both).
 5. Trigger a new deploy after saving environment variables.
 
 ### Required for AI features

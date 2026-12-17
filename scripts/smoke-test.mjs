@@ -19,6 +19,11 @@ assert.ok(source.includes("PROFESSIONAL UI/UX LAYER"), "Professional UI layer is
 assert.ok(existsSync(functionFile), "Gemini Netlify Function is missing.");
 assert.ok(existsSync("netlify.toml"), "Netlify configuration is missing.");
 assert.ok(existsSync("scripts/generate-config.mjs"), "Firebase config generator is missing.");
+assert.ok(existsSync("dist/index.html"), "Frontend entry point was not copied to dist.");
+assert.ok(existsSync("dist/firebase-config.js"), "Generated Firebase config was not copied to dist.");
+assert.ok(existsSync("dist/_headers"), "Static security headers were not copied to dist.");
+assert.equal(readFileSync("dist/index.html", "utf8"), html, "Published index.html differs from the source entry point.");
+assert.ok(!existsSync("dist/netlify/functions/gemini.mjs"), "Server function source must not be published as a static asset.");
 
 const tempDir = mkdtempSync(join(tmpdir(), "sardep-check-"));
 try {

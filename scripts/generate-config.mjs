@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 
 const env = process.env;
 const firebaseConfig = {
@@ -21,6 +21,12 @@ const output = [
 ].join("\n");
 
 writeFileSync("firebase-config.js", output, "utf8");
+
+// Publish only browser assets. Keep netlify/functions outside the public directory.
+mkdirSync("dist", { recursive: true });
+copyFileSync("index.html", "dist/index.html");
+copyFileSync("firebase-config.js", "dist/firebase-config.js");
+copyFileSync("_headers", "dist/_headers");
 console.log(configured
   ? "SARdep: Firebase client configuration generated."
   : "SARdep: Firebase is not configured; multiplayer will remain offline until Firebase variables are added.");
