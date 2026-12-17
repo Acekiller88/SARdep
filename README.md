@@ -41,7 +41,7 @@ Add the Firebase Web App configuration as Netlify environment variables:
 - `FIREBASE_STORAGE_BUCKET`
 - `FIREBASE_MESSAGING_SENDER_ID`
 - `FIREBASE_APP_ID`
-- `FIREBASE_APP_ID` (optional Firestore namespace; defaults to the Firebase project ID)
+- `SARDEP_FIREBASE_APP_ID` (optional Firestore namespace; defaults to the Firebase project ID)
 
 The build script generates `firebase-config.js` from these values. Firebase Web App configuration is client-side configuration; it is not an Admin SDK credential. Never put a Firebase service-account private key in this application.
 
