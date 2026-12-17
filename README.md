@@ -21,7 +21,7 @@ This repository is a static HTML application with one Netlify Function for secur
    - Build command: `node scripts/generate-config.mjs`
    - Publish directory: `dist`
    - Functions directory: `netlify/functions`
-4. Add the environment variables below in **Site configuration → Environment variables**.
+4. Add the environment variables below in **Site configuration → Environment variables**. Ensure Gemini variables include the **Functions** scope and Firebase variables include the **Builds** scope (the default all-scopes setting covers both).
 5. Trigger a new deploy after saving environment variables.
 
 ### Required for AI features
