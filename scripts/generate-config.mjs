@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 
 const env = process.env;
 const firebaseConfig = {
@@ -23,6 +23,7 @@ const output = [
 writeFileSync("firebase-config.js", output, "utf8");
 
 // Publish only browser assets. Keep netlify/functions outside the public directory.
+rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist", { recursive: true });
 copyFileSync("index.html", "dist/index.html");
 copyFileSync("firebase-config.js", "dist/firebase-config.js");
