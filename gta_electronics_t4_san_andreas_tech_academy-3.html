@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="San Andreas Tech Academy — platform pembelajaran interaktif Teknologi Elektronik Tingkatan 4." />
+  <meta name="theme-color" content="#080d18" />
   <title>GTA: San Andreas Tech Academy — Teknologi Elektronik T4</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="/firebase-config.js"></script>
   <!-- Fon Grafiti Los Santos & Fon Bacaan Nota -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1763,7 +1766,7 @@
     }
 
     // --- 7. FIREBASE MULTIPLAYER SEBENAR, FRIEND REQUEST & WEBRTC VOICE ---
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'gta-elektronik-t4';
+    const appId = typeof __app_id !== 'undefined' ? __app_id : (window.SARDEP_FIREBASE_APP_ID || 'gta-elektronik-t4');
     let db = null;
     let auth = null;
     let currentUser = null;
@@ -1778,11 +1781,14 @@
     let knownPlayersDirectory = {};
     async function initCloudMultiplayer() {
       try {
-        if (typeof __firebase_config === 'undefined') {
-          document.getElementById('firebaseSyncStatus').textContent = 'MOD OFFLINE';
+        const injectedConfig = typeof __firebase_config !== 'undefined' && __firebase_config
+          ? JSON.parse(__firebase_config)
+          : window.SARDEP_FIREBASE_CONFIG;
+        if (!injectedConfig || !injectedConfig.apiKey || !injectedConfig.projectId) {
+          document.getElementById('firebaseSyncStatus').textContent = 'MULTIPLAYER BELUM DIKONFIGURASI';
           return;
         }
-        const firebaseConfig = JSON.parse(__firebase_config);
+        const firebaseConfig = injectedConfig;
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
@@ -2515,28 +2521,26 @@
     };
 
     async function callGeminiText(promptText, systemRole) {
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-      const payload = {
-        contents: [{ parts: [{ text: promptText }] }],
-        systemInstruction: { parts: [{ text: systemRole }] }
-      };
-      for (let attempt = 0; attempt < 3; attempt++) {
-        try {
-          const res = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (reply) return reply;
-        } catch (e) {
-          if (attempt < 2) await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+      const endpoint = '/.netlify/functions/gemini';
+      const prompt = String(promptText || '').trim();
+      const role = String(systemRole || '').trim();
+      if (!prompt) return null;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt, systemInstruction: role })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          console.warn('AI service unavailable:', data.error || res.status);
+          return null;
         }
+        return typeof data.text === 'string' && data.text.trim() ? data.text : null;
+      } catch (error) {
+        console.warn('AI request failed:', error);
+        return null;
       }
-      return null;
     }
 
     // 1. AI Study Assistant
