@@ -1,0 +1,11 @@
+# Generated Firebase runtime configuration
+/firebase-config.js
+
+# Local environment and tooling
+.env
+.env.*
+!.env.example
+.netlify/
+node_modules/
+.DS_Store
+Thumbs.db

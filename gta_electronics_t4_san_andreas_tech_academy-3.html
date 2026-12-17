@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="San Andreas Tech Academy — platform pembelajaran interaktif Teknologi Elektronik Tingkatan 4." />
+  <meta name="theme-color" content="#080d18" />
   <title>GTA: San Andreas Tech Academy — Teknologi Elektronik T4</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="/firebase-config.js"></script>
   <!-- Fon Grafiti Los Santos & Fon Bacaan Nota -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Permanent+Marker&family=Rubik+Spray+Paint&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Permanent+Marker&family=Rubik+Spray+Paint&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -159,6 +162,159 @@
     ::-webkit-scrollbar-track { background: rgba(9, 13, 24, 0.8); }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #34d399; }
+  
+    /* =========================================================
+       PROFESSIONAL UI/UX LAYER — SAN ANDREAS TECH ACADEMY
+       Presentation-only overrides; application logic is unchanged.
+    ========================================================= */
+    :root {
+      color-scheme: dark;
+      --app-bg: #080d18;
+      --surface: rgba(15, 23, 42, .94);
+      --surface-raised: rgba(20, 30, 49, .96);
+      --line: rgba(148, 163, 184, .18);
+      --muted: #9aa9bd;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, .12);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--app-bg) !important;
+      color: #e7edf6;
+      font-family: 'DM Sans', 'Chakra Petch', sans-serif !important;
+      line-height: 1.55;
+    }
+    #laRealBg {
+      opacity: .12;
+      filter: grayscale(.75) brightness(.42) saturate(.55) !important;
+      transform: scale(1.02);
+    }
+    body.la-night #laRealBg { opacity: .09; }
+    .fixed.inset-0.pointer-events-none > div:last-child {
+      background: linear-gradient(180deg, rgba(7, 12, 23, .72), rgba(7, 12, 23, .92) 48%, #080d18 100%) !important;
+      opacity: 1;
+    }
+    .font-graffiti, .font-display, .font-spray {
+      font-family: 'Space Grotesk', 'Chakra Petch', sans-serif !important;
+      font-weight: 700;
+      letter-spacing: .015em;
+      -webkit-text-stroke: 0 !important;
+      text-shadow: none !important;
+    }
+    .gta-stroke, .gta-money {
+      -webkit-text-stroke: 0 !important;
+      text-shadow: none !important;
+      font-family: 'Space Grotesk', sans-serif !important;
+      font-weight: 700;
+      letter-spacing: -.025em;
+    }
+    .gta-money { color: #6ee7b7; }
+    .gta-panel {
+      background: linear-gradient(145deg, rgba(19, 29, 47, .97), rgba(12, 19, 33, .97)) !important;
+      border: 1px solid var(--line) !important;
+      border-radius: 16px !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255,255,255,.035) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .gta-panel:hover {
+      border-color: rgba(148, 163, 184, .28) !important;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255,255,255,.04) !important;
+    }
+    .gta-panel h2, .gta-panel h3, .gta-panel h4,
+    .gta-panel p, .gta-panel li, .gta-panel label, .gta-panel span {
+      text-shadow: none !important;
+    }
+    header {
+      background: rgba(8, 13, 24, .94) !important;
+      border-bottom: 1px solid rgba(148, 163, 184, .16) !important;
+      box-shadow: 0 8px 28px rgba(0,0,0,.2);
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
+    }
+    header h1 {
+      font-size: clamp(1rem, 2vw, 1.35rem) !important;
+      letter-spacing: .035em !important;
+      line-height: 1.15 !important;
+    }
+    header nav {
+      flex-wrap: nowrap !important;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+      padding-top: 2px;
+    }
+    .gta-tab {
+      flex: 0 0 auto;
+      border: 1px solid rgba(148, 163, 184, .16) !important;
+      border-radius: 9px !important;
+      background: rgba(30, 41, 59, .55) !important;
+      color: #cbd5e1 !important;
+      font-family: 'DM Sans', sans-serif !important;
+      font-size: .76rem !important;
+      font-weight: 700;
+      letter-spacing: .045em !important;
+      padding: .65rem .9rem !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+    .gta-tab:hover {
+      background: rgba(51, 65, 85, .72) !important;
+      border-color: rgba(148, 163, 184, .36) !important;
+      color: #fff !important;
+    }
+    .gta-tab.active {
+      color: #a7f3d0 !important;
+      background: rgba(16, 185, 129, .13) !important;
+      border-color: rgba(52, 211, 153, .55) !important;
+      box-shadow: inset 0 -2px 0 #34d399 !important;
+    }
+    main { padding-top: 1.5rem !important; padding-bottom: 3rem !important; }
+    main h2, main h3, main h4 {
+      line-height: 1.25;
+      letter-spacing: -.015em;
+    }
+    main .text-xs { line-height: 1.55; }
+    main button, header button, main a, header label {
+      transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+    main button:not(:disabled):active, header button:active { transform: translateY(1px); }
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    textarea, select {
+      border-color: rgba(148, 163, 184, .24) !important;
+      border-radius: 9px !important;
+      background-color: rgba(8, 14, 26, .9) !important;
+      color: #e5edf7 !important;
+      min-height: 40px;
+    }
+    input:focus, textarea:focus, select:focus, button:focus-visible, a:focus-visible {
+      outline: 2px solid rgba(52, 211, 153, .78) !important;
+      outline-offset: 2px;
+    }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    ::selection { background: rgba(52, 211, 153, .32); color: #fff; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b1220; }
+    ::-webkit-scrollbar-thumb { background: #334155; border: 2px solid #0b1220; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    @media (max-width: 640px) {
+      header > div:first-child { align-items: flex-start !important; }
+      header > div:first-child > div:last-child { width: 100%; justify-content: flex-start; }
+      header nav { padding-bottom: .65rem !important; }
+      .gta-tab { font-size: .7rem !important; padding: .6rem .75rem !important; }
+      main { padding-left: .85rem !important; padding-right: .85rem !important; }
+      .gta-panel { border-radius: 13px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between relative selection:bg-emerald-400 selection:text-slate-950">
@@ -1610,7 +1766,7 @@
     }
 
     // --- 7. FIREBASE MULTIPLAYER SEBENAR, FRIEND REQUEST & WEBRTC VOICE ---
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'gta-elektronik-t4';
+    const appId = typeof __app_id !== 'undefined' ? __app_id : (window.SARDEP_FIREBASE_APP_ID || 'gta-elektronik-t4');
     let db = null;
     let auth = null;
     let currentUser = null;
@@ -1625,11 +1781,14 @@
     let knownPlayersDirectory = {};
     async function initCloudMultiplayer() {
       try {
-        if (typeof __firebase_config === 'undefined') {
-          document.getElementById('firebaseSyncStatus').textContent = 'MOD OFFLINE';
+        const injectedConfig = typeof __firebase_config !== 'undefined' && __firebase_config
+          ? JSON.parse(__firebase_config)
+          : window.SARDEP_FIREBASE_CONFIG;
+        if (!injectedConfig || !injectedConfig.apiKey || !injectedConfig.projectId) {
+          document.getElementById('firebaseSyncStatus').textContent = 'MULTIPLAYER BELUM DIKONFIGURASI';
           return;
         }
-        const firebaseConfig = JSON.parse(__firebase_config);
+        const firebaseConfig = injectedConfig;
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
@@ -2362,28 +2521,26 @@
     };
 
     async function callGeminiText(promptText, systemRole) {
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-      const payload = {
-        contents: [{ parts: [{ text: promptText }] }],
-        systemInstruction: { parts: [{ text: systemRole }] }
-      };
-      for (let attempt = 0; attempt < 3; attempt++) {
-        try {
-          const res = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (reply) return reply;
-        } catch (e) {
-          if (attempt < 2) await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+      const endpoint = '/.netlify/functions/gemini';
+      const prompt = String(promptText || '').trim();
+      const role = String(systemRole || '').trim();
+      if (!prompt) return null;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt, systemInstruction: role })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          console.warn('AI service unavailable:', data.error || res.status);
+          return null;
         }
+        return typeof data.text === 'string' && data.text.trim() ? data.text : null;
+      } catch (error) {
+        console.warn('AI request failed:', error);
+        return null;
       }
-      return null;
     }
 
     // 1. AI Study Assistant
